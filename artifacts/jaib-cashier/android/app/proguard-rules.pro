@@ -1,0 +1,1 @@
+# Jaib Cashier does not require custom R8 rules for the debug APK.

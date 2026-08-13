@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Jaib Cashier</string>
+    <string name="title_activity_main">Jaib Cashier</string>
+    <string name="notification_listener_description">يقرأ إشعارات محفظة جيب لاستخراج المدفوعات لمحل الملابس.</string>
+</resources>

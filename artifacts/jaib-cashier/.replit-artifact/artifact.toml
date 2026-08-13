@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Jaib Cashier"
+description = "تطبيق كاشير أندرويد لمحل ملابس يستمع لإشعارات محفظة جيب الرسمية، يستخرج مبالغ المدفوعات وأرقام العمليات، ويحفظ سجل اليوم محلياً لسهولة المراجعة."
+version = "1.0.0"
+id = "artifacts/jaib-cashier"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19127
+
+[services.development]
+run = "pnpm --filter @workspace/jaib-cashier run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/jaib-cashier", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/jaib-cashier/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19127"
+BASE_PATH = "/"
